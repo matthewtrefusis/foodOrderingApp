@@ -1,59 +1,75 @@
 # FoodOrderingApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+FoodOrderingApp is the Angular frontend for a food ordering experience. Browse
+and search menu items, view item details, choose quantities, and build a cart.
+Menu data comes from [Menu_API](https://github.com/matthewtrefusis/Menu_API), a
+MERN stack REST API built with Node.js and Express.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Browse and search menu items.
+- View item details and select a quantity to add to the cart.
+- Change cart quantities or remove items.
+- Sign up and log in using the frontend's local demo authentication.
 
-```bash
-ng serve
+Checkout/order submission is not yet connected in this frontend. Authentication
+is for demonstration only; it is not backed by a secure authentication service
+and should not be used with real credentials.
+
+## Requirements
+
+- Node.js and npm.
+- The [Menu_API](https://github.com/matthewtrefusis/Menu_API) backend running at
+  `http://localhost:8080` to load menu data.
+
+## Getting started
+
+1. Install the frontend dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Set up and start the backend by following the instructions in the
+   [Menu_API repository](https://github.com/matthewtrefusis/Menu_API). It must
+   listen on port `8080`.
+
+3. Start the frontend development server:
+
+   ```bash
+   npm start
+   ```
+
+4. Open [http://localhost:4200](http://localhost:4200).
+
+The development server uses [`proxy.conf.json`](./proxy.conf.json) to forward
+`/api` requests to `http://localhost:8080` and strip the `/api` prefix. For
+example, `/api/menu` is forwarded to `http://localhost:8080/menu`. If the
+terminal reports `ECONNREFUSED`, verify that the backend is running on port
+`8080`.
+
+The app requests `/api/menu`, then retries `/api/menuItems` if the first
+endpoint returns `404`. The response can be an array of menu items or an object
+containing an array in `menuItems`, `items`, `data`, `menu`, or `content`. Each
+item has `name`, `description`, `price`, `category`, and `imageUrl`, plus an
+`id` or `_id` identifier.
+
+## Available commands
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Run the development server at `http://localhost:4200`. |
+| `npm run build` | Build the frontend for production into `dist/`. |
+| `npm run watch` | Rebuild the frontend when source files change. |
+| `npm test` | Run the unit tests with Vitest. |
+
+## Project structure
+
+```text
+src/app/
+  components/   Menu, item details, cart, header, login, and signup views
+  model/        Menu item type
+  pipes/        Menu filtering
+  service/      Menu API, cart, search, and demo authentication state
+proxy.conf.json Development API proxy
 ```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
